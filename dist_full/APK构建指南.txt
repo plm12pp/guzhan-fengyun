@@ -1,0 +1,59 @@
+古战风云 - APK构建指南
+======================
+
+【准备工作】
+1. 安装 Node.js (v16+)
+   下载: https://nodejs.org/
+
+2. 安装 Java JDK (v8 或更高)
+   下载: https://www.oracle.com/java/technologies/downloads/
+   或使用 OpenJDK: https://adoptium.net/
+
+3. 安装 Android SDK
+   方法A: 安装 Android Studio (推荐)
+          https://developer.android.com/studio
+   
+   方法B: 仅安装命令行工具
+          下载: https://developer.android.com/studio#command-tools
+          解压到某个目录，如 C:\android-sdk
+          设置环境变量 ANDROID_HOME=C:\android-sdk
+          运行: sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
+
+4. 安装 Gradle (可选，Cordova会自动下载)
+   下载: https://gradle.org/install/
+
+5. 安装 Cordova
+   npm install -g cordova
+
+【构建步骤】
+1. 进入项目目录
+   cd AncientWar
+
+2. 添加Android平台（如果没有的话）
+   cordova platform add android
+
+3. 构建Debug版本APK
+   cordova build android
+
+4. 构建Release版本APK（需要签名）
+   cordova build android --release
+
+【APK位置】
+构建成功后，APK文件在：
+AncientWar/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+或
+AncientWar/platforms/android/app/build/outputs/apk/release/app-release.apk
+
+【快速体验】
+如果不想搭建环境，可以直接用浏览器打开 www/index.html 玩游戏。
+手机浏览器也可以直接打开，体验和APP差不多。
+
+【常见问题】
+Q: 提示找不到 ANDROID_HOME
+A: 需要设置环境变量 ANDROID_HOME 指向Android SDK目录
+
+Q: 提示 JAVA_HOME 未设置
+A: 需要设置环境变量 JAVA_HOME 指向JDK安装目录
+
+Q: Gradle下载慢
+A: 可以配置国内镜像源，或手动下载Gradle放到指定目录
